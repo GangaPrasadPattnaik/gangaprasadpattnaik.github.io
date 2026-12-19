@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Certifications — Ganga Prasad Pattnaik</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, #e0f2fe 0%, transparent 45%),
+        radial-gradient(circle at 85% 10%, #dcfce7 0%, transparent 40%),
+        #f4f6f9;
+      color: #1f2937;
+      padding: 40px 20px 84px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-anchor: none;
+    }
+
+    /* Continuous bottom marquee strip (non-blocking) */
+    .marquee-stage {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 14px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+
+    .marquee-track {
+      --marquee-distance: 0px;
+      --marquee-duration: 30s;
+      display: flex;
+      align-items: center;
+      width: max-content;
+      will-change: transform;
+      animation: marqueeContinuous var(--marquee-duration) linear infinite;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-right: 12px;
+      flex-shrink: 0;
+    }
+
+    @keyframes marqueeContinuous {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+
+      100% {
+        transform: translate3d(calc(-1 * var(--marquee-distance)), 0, 0);
+      }
+    }
+
+    h1,
+    h2.owner-name,
+    p.subtitle,
+    .cert-section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .ambient-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--pill-fg, #ffffff);
+      background: var(--pill-bg, linear-gradient(135deg, #10b981, #059669));
+      border: 1px solid var(--pill-border, rgba(255, 255, 255, 0.55));
+      box-shadow: 0 8px 20px var(--pill-glow, rgba(16, 185, 129, 0.28));
+      opacity: 0.92;
+      white-space: nowrap;
+      will-change: filter;
+      animation: pillHue var(--hue-duration, 16s) linear var(--hue-delay, 0s) infinite;
+    }
+
+    @keyframes pillHue {
+      0% {
+        filter: hue-rotate(0deg) saturate(1.15);
+      }
+
+      50% {
+        filter: hue-rotate(180deg) saturate(1.25);
+      }
+
+      100% {
+        filter: hue-rotate(360deg) saturate(1.15);
+      }
+    }
+
+    @keyframes fadeSlideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes cardFadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes sheenSweep {
+      0% {
+        transform: translateX(-140%) skewX(-22deg);
+      }
+
+      100% {
+        transform: translateX(240%) skewX(-22deg);
+      }
+    }
+
+    @keyframes bubbleOrbit {
+      0% {
+        transform:
+          translate(-50%, -50%) rotate(calc(var(--angle, 0deg) - 10deg)) translateY(calc(-1 * var(--radius, 128px))) rotate(calc(-1 * (var(--angle, 0deg) - 10deg))) scale(0.76);
+      }
+
+      50% {
+        transform:
+          translate(-50%, -50%) rotate(calc(var(--angle, 0deg) + 12deg)) translateY(calc(-1 * (var(--radius, 128px) + 6px))) rotate(calc(-1 * (var(--angle, 0deg) + 12deg))) scale(0.78);
+      }
+
+      100% {
+        transform:
+          translate(-50%, -50%) rotate(calc(var(--angle, 0deg) + 34deg)) translateY(calc(-1 * var(--radius, 128px))) rotate(calc(-1 * (var(--angle, 0deg) + 34deg))) scale(0.76);
+      }
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      margin-bottom: 8px;
+      text-align: center;
+      animation: fadeSlideDown 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    h2.owner-name {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 8px;
+      text-align: center;
+      animation: fadeSlideDown 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    p.subtitle {
+      color: #6b7280;
+      margin-bottom: 40px;
+      text-align: center;
+      font-size: 0.95rem;
+      animation: fadeSlideDown 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .cert-section {
+      width: 100%;
+      max-width: 960px;
+      margin-bottom: 48px;
+      flex-shrink: 0;
+      position: relative;
+      isolation: isolate;
+      overflow-anchor: none;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 8px;
+      margin-bottom: 24px;
+      animation: fadeSlideDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .section-header h2 {
+      font-size: 1.2rem;
+      color: #0f172a;
+    }
+
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .badge-grid {
+      --gap: 36px;
+      --cols: 5;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--gap);
+      width: 100%;
+    }
+
+    @media (max-width: 900px) {
+      .badge-grid {
+        --cols: 3;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .badge-grid {
+        --cols: 2;
+        --gap: 28px;
+      }
+    }
+
+    .badge-card {
+      flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+      max-width: 185px;
+      min-height: 185px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px 12px;
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+      transform-origin: center center;
+      backface-visibility: hidden;
+      transform: scale(1) translateY(0);
+      transition:
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.32s ease,
+        background-color 0.28s ease,
+        color 0.28s ease;
+      position: relative;
+      z-index: 1;
+      animation: cardFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--i, 0) * 65ms);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .badge-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(90deg,
+          transparent,
+          rgba(255, 255, 255, 0.55),
+          transparent);
+      border-radius: 12px;
+      transform: translateX(-140%) skewX(-22deg);
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+    }
+
+    .badge-card[href] {
+      cursor: pointer;
+    }
+
+    .badge-card img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      margin-bottom: 10px;
+      pointer-events: none;
+      border-radius: 10px;
+      transition:
+        width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        margin 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .badge-title,
+    .badge-issuer,
+    .badge-classify {
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.25s ease;
+    }
+
+    .badge-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #0f172a;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+
+    .badge-issuer {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: #475569;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 0 4px;
+      border-radius: 4px;
+      margin-top: 4px;
+    }
+
+    .badge-classify {
+      margin-top: 8px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    /* Orbiting perimeter bubbles */
+    .meta-orbit {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    .meta-bubble {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      --radius: 88px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.66rem;
+      line-height: 1.25;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.26);
+      white-space: nowrap;
+      opacity: 0;
+      transform:
+        translate(-50%, -50%) rotate(var(--angle, 0deg)) translateY(calc(-1 * var(--radius))) rotate(calc(-1 * var(--angle, 0deg))) scale(0.5);
+      transition:
+        opacity 0.22s ease,
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: calc(var(--b, 0) * 35ms);
+    }
+
+    .meta-bubble strong {
+      color: #88E788;
+      font-weight: 700;
+      margin-right: 3px;
+    }
+
+    /* Desktop hover interaction */
+    @media (hover: hover) and (pointer: fine) {
+      .badge-card:hover {
+        transform: scale(1.42) translateY(-6px) !important;
+        background-color: #88E788;
+        color: #0f172a;
+        box-shadow: 0 18px 34px rgba(15, 23, 42, 0.22);
+        z-index: 50;
+      }
+
+      .badge-card:hover::after {
+        animation: sheenSweep 0.75s ease forwards;
+      }
+
+      .badge-card:hover img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 10px;
+        object-fit: contain;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .badge-card:hover .badge-title,
+      .badge-card:hover .badge-issuer,
+      .badge-card:hover .badge-classify {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+
+      .badge-card:hover .meta-bubble {
+        --radius: 126px;
+        opacity: 1;
+        transform:
+          translate(-50%, -50%) rotate(var(--angle, 0deg)) translateY(calc(-1 * var(--radius))) rotate(calc(-1 * var(--angle, 0deg))) scale(0.76);
+        animation: bubbleOrbit 6.5s ease-in-out infinite alternate;
+        animation-delay: calc(var(--b, 0) * -0.9s);
+      }
+    }
+
+    /* Touch / mobile tap-to-toggle orbit pills */
+    .badge-card.is-open {
+      transform: scale(1.12) translateY(-4px);
+      background-color: #88E788;
+      color: #0f172a;
+      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.22);
+      z-index: 50;
+    }
+
+    .badge-card.is-open::after {
+      animation: sheenSweep 0.75s ease forwards;
+    }
+
+    .badge-card.is-open .meta-bubble {
+      --radius: 96px;
+      opacity: 1;
+      white-space: normal;
+      max-width: 130px;
+      text-align: center;
+      transform:
+        translate(-50%, -50%) rotate(var(--angle, 0deg)) translateY(calc(-1 * var(--radius))) rotate(calc(-1 * var(--angle, 0deg))) scale(0.78);
+      animation: bubbleOrbit 6.5s ease-in-out infinite alternate;
+      animation-delay: calc(var(--b, 0) * -0.9s);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .marquee-stage,
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Certifications &amp; Badges</h1>
+  <h2 class="owner-name">Ganga Prasad Pattnaik</h2>
+  <p class="subtitle">• Hover (or tap on mobile) a badge to enlarge &amp; orbit details •</p>
+
+  <section class="cert-section" id="vendor-certifications">
+    <div class="section-header">
+      <h2>Vendor Credentials</h2>
+      <span class="section-tag">External</span>
+    </div>
+
+    <div class="badge-grid">
+
+      <div class="badge-card" tabindex="0" data-meta="Vendor: ServiceNow | Issued: Feb 2025 | Area: Platform">
+        <img src="badges/Credential_Badge_-_Micro-Cert_-_Welcome_to_ServiceNow.png"
+          alt="ServiceNow Micro-Certification: Welcome to ServiceNow" />
+        <div class="badge-title">Welcome to ServiceNow</div>
+        <div class="badge-issuer">ServiceNow</div>
+        <div class="badge-classify">Micro-Certification</div>
+      </div>
+
+      <div class="badge-card" tabindex="0"
+        data-meta="Vendor: AWS | Issued: May 2025 | Expires: May 2028 | Area: Cloud | Tier: Foundational">
+        <img src="badges/aws-certified-cloud-practitioner.png" alt="AWS Certified Cloud Practitioner" />
+        <div class="badge-title">Certified Cloud Practitioner</div>
+        <div class="badge-issuer">AWS</div>
+        <div class="badge-classify">Certification</div>
+      </div>
+
+      <div class="badge-card" tabindex="0" data-meta="Vendor: OpenGroup | Tier: Foundational">
+        <img src="badges/badge-togaf9-certified.png" alt="TOGAF® Enterprise Architecture Foundation & Practitioner" />
+        <div class="badge-title">TOGAF® Enterprise Architecture Foundation &amp; Practitioner</div>
+        <div class="badge-issuer">OpenGroup</div>
+        <div class="badge-classify">Certification</div>
+      </div>
+
+      <div class="badge-card" tabindex="0" data-meta="Vendor: Splunk | Tier: Foundational">
+        <img src="badges/Splunk-Core-Certified-User.png" alt="Splunk Core Certified User" />
+        <div class="badge-title">Splunk Core Certified User</div>
+        <div class="badge-issuer">Splunk</div>
+        <div class="badge-classify">Certification</div>
+      </div>
+      <!-- Homogeneous Card Template:
+           - Optional bubbles: data-meta="Key: Value | Key: Value | Tag" (omit if none)
+           - Verified: <a class="badge-card" tabindex="0" data-meta="..." href="https://..." target="_blank" rel="noopener noreferrer">
+           - Unverified: <div class="badge-card" tabindex="0" data-meta="..."> -->
+      <!--
+      <a class="badge-card" tabindex="0" data-meta="Vendor: ServiceNow | Area: ITSM" href="https://www.credly.com/badges/YOUR-BADGE-ID" target="_blank" rel="noopener noreferrer">
+        <img src="badges/Credential_Badge_-_Certified_System_Administrator.png"
+          alt="ServiceNow Certified System Administrator" />
+        <div class="badge-title">Certified System Administrator</div>
+        <div class="badge-issuer">ServiceNow</div>
+        <div class="badge-classify">Certification</div>
+      </a>
+      -->
+    </div>
+  </section>
+
+  <div class="marquee-stage" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track"></div>
+  </div>
+
+  <script>
+    (function () {
+      const cards = Array.from(document.querySelectorAll('.badge-card'));
+
+      // 1. Orbiting perimeter bubbles + entrance stagger fallback
+      cards.forEach((card, index) => {
+        if (!card.style.getPropertyValue('--i')) {
+          card.style.setProperty('--i', index);
+        }
+
+        const raw = (card.dataset.meta || '').trim();
+        if (!raw) return;
+
+        const items = raw
+          .split('|')
+          .map((part) => part.trim())
+          .filter(Boolean)
+          .filter((item) => {
+            const colonIndex = item.indexOf(':');
+            if (colonIndex === -1) return true;
+            return item.slice(colonIndex + 1).trim().length > 0;
+          });
+
+        if (!items.length) return;
+
+        const orbit = document.createElement('div');
+        orbit.className = 'meta-orbit';
+        orbit.setAttribute('aria-hidden', 'true');
+
+        const step = 360 / items.length;
+        const startAngle = -90;
+
+        items.forEach((item, idx) => {
+          const bubble = document.createElement('span');
+          bubble.className = 'meta-bubble';
+          bubble.style.setProperty('--b', idx);
+          bubble.style.setProperty('--angle', `${startAngle + idx * step}deg`);
+
+          const colonIndex = item.indexOf(':');
+          if (colonIndex > -1) {
+            const key = item.slice(0, colonIndex).trim();
+            const val = item.slice(colonIndex + 1).trim();
+            const strong = document.createElement('strong');
+            strong.textContent = `${key}:`;
+            bubble.append(strong, document.createTextNode(val));
+          } else {
+            bubble.textContent = item;
+          }
+
+          orbit.appendChild(bubble);
+        });
+
+        card.appendChild(orbit);
+      });
+
+      // 2. Tap-to-toggle orbit pills on touch/mobile devices
+      const touchQuery = window.matchMedia('(hover: none), (pointer: coarse)');
+
+      cards.forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (!touchQuery.matches) return;
+
+          const alreadyOpen = card.classList.contains('is-open');
+          cards.forEach((c) => c.classList.remove('is-open'));
+
+          if (!alreadyOpen) {
+            if (card.hasAttribute('href')) {
+              e.preventDefault();
+            }
+            card.classList.add('is-open');
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.badge-card')) {
+          cards.forEach((c) => c.classList.remove('is-open'));
+        }
+      });
+
+      // 3. Truly continuous, gapless color-shifting marquee
+      const track = document.getElementById('marquee-track');
+      if (!track) return;
+
+      const labels = [
+        'ServiceNow',
+        'AWS',
+        'Cloud',
+        'ITSM',
+        'Platform',
+        'Verified',
+        'Architecture',
+        'Micro-Cert',
+        'Log Search'
+      ];
+
+      const palettes = [
+        { bg: 'linear-gradient(135deg, #10b981, #059669)', fg: '#ffffff', border: 'rgba(167, 243, 208, 0.75)', glow: 'rgba(16, 185, 129, 0.28)' },
+        { bg: 'linear-gradient(135deg, #0ea5e9, #2563eb)', fg: '#ffffff', border: 'rgba(186, 230, 253, 0.75)', glow: 'rgba(37, 99, 235, 0.28)' },
+        { bg: 'linear-gradient(135deg, #8b5cf6, #6d28d9)', fg: '#ffffff', border: 'rgba(221, 214, 254, 0.75)', glow: 'rgba(109, 40, 217, 0.28)' },
+        { bg: 'linear-gradient(135deg, #f59e0b, #ea580c)', fg: '#ffffff', border: 'rgba(254, 215, 170, 0.8)', glow: 'rgba(234, 88, 12, 0.28)' },
+        { bg: 'linear-gradient(135deg, #ec4899, #e11d48)', fg: '#ffffff', border: 'rgba(251, 207, 232, 0.75)', glow: 'rgba(225, 29, 72, 0.28)' },
+        { bg: 'linear-gradient(135deg, #06b6d4, #0d9488)', fg: '#ffffff', border: 'rgba(153, 246, 228, 0.75)', glow: 'rgba(13, 148, 136, 0.28)' },
+        { bg: 'linear-gradient(135deg, #84cc16, #16a34a)', fg: '#052e16', border: 'rgba(217, 249, 157, 0.85)', glow: 'rgba(22, 163, 74, 0.26)' },
+        { bg: 'linear-gradient(135deg, #f97316, #db2777)', fg: '#ffffff', border: 'rgba(254, 205, 211, 0.75)', glow: 'rgba(219, 39, 119, 0.28)' }
+      ];
+
+      function buildGroup() {
+        const group = document.createElement('div');
+        group.className = 'marquee-group';
+        labels.forEach((text, i) => {
+          const palette = palettes[i % palettes.length];
+          const pill = document.createElement('span');
+          pill.className = 'ambient-pill';
+          pill.textContent = text;
+          pill.style.setProperty('--pill-bg', palette.bg);
+          pill.style.setProperty('--pill-fg', palette.fg);
+          pill.style.setProperty('--pill-border', palette.border);
+          pill.style.setProperty('--pill-glow', palette.glow);
+          pill.style.setProperty('--hue-duration', `${13 + (i % 4) * 3}s`);
+          pill.style.setProperty('--hue-delay', `${-(i * 2.4)}s`);
+          group.appendChild(pill);
+        });
+        return group;
+      }
+
+      function syncMarquee() {
+        track.innerHTML = '';
+        const baseGroup = buildGroup();
+        track.appendChild(baseGroup);
+
+        const groupWidth = baseGroup.getBoundingClientRect().width || 1;
+        const minCopies = Math.max(2, Math.ceil((window.innerWidth * 2) / groupWidth) + 1);
+
+        for (let i = 1; i < minCopies; i++) {
+          track.appendChild(buildGroup());
+        }
+
+        const speedPxPerSec = 52;
+        track.style.setProperty('--marquee-distance', `${groupWidth}px`);
+        track.style.setProperty('--marquee-duration', `${(groupWidth / speedPxPerSec).toFixed(2)}s`);
+      }
+
+      syncMarquee();
+      window.addEventListener('resize', syncMarquee, { passive: true });
+    })();
+  </script>
+
+</body>
+
+</html>
