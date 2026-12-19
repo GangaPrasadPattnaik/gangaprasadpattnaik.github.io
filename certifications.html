@@ -19,7 +19,7 @@
         radial-gradient(circle at 85% 10%, #dcfce7 0%, transparent 40%),
         #f4f6f9;
       color: #1f2937;
-      padding: 40px 20px;
+      padding: 40px 20px 84px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -27,11 +27,91 @@
       overflow-anchor: none;
     }
 
+    /* Continuous bottom marquee strip (non-blocking) */
+    .marquee-stage {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 14px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+
+    .marquee-track {
+      --marquee-distance: 0px;
+      --marquee-duration: 30s;
+      display: flex;
+      align-items: center;
+      width: max-content;
+      will-change: transform;
+      animation: marqueeContinuous var(--marquee-duration) linear infinite;
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-right: 12px;
+      flex-shrink: 0;
+    }
+
+    @keyframes marqueeContinuous {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+
+      100% {
+        transform: translate3d(calc(-1 * var(--marquee-distance)), 0, 0);
+      }
+    }
+
+    h1,
+    h2.owner-name,
+    p.subtitle,
+    .cert-section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .ambient-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--pill-fg, #ffffff);
+      background: var(--pill-bg, linear-gradient(135deg, #10b981, #059669));
+      border: 1px solid var(--pill-border, rgba(255, 255, 255, 0.55));
+      box-shadow: 0 8px 20px var(--pill-glow, rgba(16, 185, 129, 0.28));
+      opacity: 0.92;
+      white-space: nowrap;
+      will-change: filter;
+      animation: pillHue var(--hue-duration, 16s) linear var(--hue-delay, 0s) infinite;
+    }
+
+    @keyframes pillHue {
+      0% {
+        filter: hue-rotate(0deg) saturate(1.15);
+      }
+
+      50% {
+        filter: hue-rotate(180deg) saturate(1.25);
+      }
+
+      100% {
+        filter: hue-rotate(360deg) saturate(1.15);
+      }
+    }
+
     @keyframes fadeSlideDown {
       from {
         opacity: 0;
         transform: translateY(-10px);
       }
+
       to {
         opacity: 1;
         transform: translateY(0);
@@ -42,6 +122,7 @@
       from {
         opacity: 0;
       }
+
       to {
         opacity: 1;
       }
@@ -51,6 +132,7 @@
       0% {
         transform: translateX(-140%) skewX(-22deg);
       }
+
       100% {
         transform: translateX(240%) skewX(-22deg);
       }
@@ -59,27 +141,17 @@
     @keyframes bubbleOrbit {
       0% {
         transform:
-          translate(-50%, -50%)
-          rotate(calc(var(--angle, 0deg) - 10deg))
-          translateY(calc(-1 * var(--radius, 128px)))
-          rotate(calc(-1 * (var(--angle, 0deg) - 10deg)))
-          scale(0.76);
+          translate(-50%, -50%) rotate(calc(var(--angle, 0deg) - 10deg)) translateY(calc(-1 * var(--radius, 128px))) rotate(calc(-1 * (var(--angle, 0deg) - 10deg))) scale(0.76);
       }
+
       50% {
         transform:
-          translate(-50%, -50%)
-          rotate(calc(var(--angle, 0deg) + 12deg))
-          translateY(calc(-1 * (var(--radius, 128px) + 6px)))
-          rotate(calc(-1 * (var(--angle, 0deg) + 12deg)))
-          scale(0.78);
+          translate(-50%, -50%) rotate(calc(var(--angle, 0deg) + 12deg)) translateY(calc(-1 * (var(--radius, 128px) + 6px))) rotate(calc(-1 * (var(--angle, 0deg) + 12deg))) scale(0.78);
       }
+
       100% {
         transform:
-          translate(-50%, -50%)
-          rotate(calc(var(--angle, 0deg) + 34deg))
-          translateY(calc(-1 * var(--radius, 128px)))
-          rotate(calc(-1 * (var(--angle, 0deg) + 34deg)))
-          scale(0.76);
+          translate(-50%, -50%) rotate(calc(var(--angle, 0deg) + 34deg)) translateY(calc(-1 * var(--radius, 128px))) rotate(calc(-1 * (var(--angle, 0deg) + 34deg))) scale(0.76);
       }
     }
 
@@ -198,12 +270,10 @@
       position: absolute;
       inset: 0;
       width: 55%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.55),
-        transparent
-      );
+      background: linear-gradient(90deg,
+          transparent,
+          rgba(255, 255, 255, 0.55),
+          transparent);
       border-radius: 12px;
       transform: translateX(-140%) skewX(-22deg);
       pointer-events: none;
@@ -323,11 +393,7 @@
       white-space: nowrap;
       opacity: 0;
       transform:
-        translate(-50%, -50%)
-        rotate(var(--angle, 0deg))
-        translateY(calc(-1 * var(--radius)))
-        rotate(calc(-1 * var(--angle, 0deg)))
-        scale(0.5);
+        translate(-50%, -50%) rotate(var(--angle, 0deg)) translateY(calc(-1 * var(--radius))) rotate(calc(-1 * var(--angle, 0deg))) scale(0.5);
       transition:
         opacity 0.22s ease,
         transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
@@ -338,11 +404,7 @@
       --radius: 126px;
       opacity: 1;
       transform:
-        translate(-50%, -50%)
-        rotate(var(--angle, 0deg))
-        translateY(calc(-1 * var(--radius)))
-        rotate(calc(-1 * var(--angle, 0deg)))
-        scale(0.76);
+        translate(-50%, -50%) rotate(var(--angle, 0deg)) translateY(calc(-1 * var(--radius))) rotate(calc(-1 * var(--angle, 0deg))) scale(0.76);
       animation: bubbleOrbit 6.5s ease-in-out infinite alternate;
       animation-delay: calc(var(--b, 0) * -0.9s);
     }
@@ -385,6 +447,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
+      .marquee-stage,
       *,
       *::before,
       *::after {
@@ -409,11 +473,8 @@
     </div>
 
     <div class="badge-grid">
-      <div
-        class="badge-card"
-        style="--i: 0;"
-        data-meta="Vendor: ServiceNow | Issued: Feb 2025 | Area: Platform"
-      >
+      
+      <div class="badge-card" data-meta="Vendor: ServiceNow | Issued: Feb 2025 | Area: Platform">
         <img src="badges/Credential_Badge_-_Micro-Cert_-_Welcome_to_ServiceNow.png"
           alt="ServiceNow Micro-Certification: Welcome to ServiceNow" />
         <div class="badge-title">Welcome to ServiceNow</div>
@@ -421,24 +482,34 @@
         <div class="badge-classify">Micro-Certification</div>
       </div>
 
-      <div
-        class="badge-card"
-        style="--i: 1;"
-        data-meta="Vendor: AWS | Issued: May 2025 | Expires: May 2028 | Area: Cloud | Tier: Foundational"
-      >
-        <img src="badges/aws-certified-cloud-practitioner.png"
-          alt="AWS Certified Cloud Practitioner" />
+      <div class="badge-card"
+        data-meta="Vendor: AWS | Issued: May 2025 | Expires: May 2028 | Area: Cloud | Tier: Foundational">
+        <img src="badges/aws-certified-cloud-practitioner.png" alt="AWS Certified Cloud Practitioner" />
         <div class="badge-title">Certified Cloud Practitioner</div>
         <div class="badge-issuer">AWS</div>
         <div class="badge-classify">Certification</div>
       </div>
 
+      <div class="badge-card" data-meta="Vendor: OpenGroup | Tier: Foundational">
+        <img src="badges/badge-togaf9-certified.png" alt="TOGAF® Enterprise Architecture Foundation & Practitioner " />
+        <div class="badge-title">TOGAF® Enterprise Architecture Foundation & Practitioner</div>
+        <div class="badge-issuer">OpenGroup</div>
+        <div class="badge-classify">Certification</div>
+      </div>
+
+      <div class="badge-card" data-meta="Vendor: Spunk | Tier: Foundational">
+        <img src="badges/Splunk-Core-Certified-User.png"
+          alt="TOGAF® Enterprise Architecture Foundation & Practitioner " />
+        <div class="badge-title">Splunk Core Certified User</div>
+        <div class="badge-issuer">Splunk</div>
+        <div class="badge-classify">Certification</div>
+      </div>
       <!-- Homogeneous Card Template:
            - Optional bubbles: data-meta="Key: Value | Key: Value | Tag" (omit if none)
-           - Verified: <a class="badge-card" style="--i: 2;" data-meta="..." href="https://..." target="_blank" rel="noopener noreferrer">
-           - Unverified: <div class="badge-card" style="--i: 2;" data-meta="..."> -->
+           - Verified: <a class="badge-card" data-meta="..." href="https://..." target="_blank" rel="noopener noreferrer">
+           - Unverified: <div class="badge-card" data-meta="..."> -->
       <!--
-      <a class="badge-card" style="--i: 2;" data-meta="Vendor: ServiceNow | Area: ITSM" href="https://www.credly.com/badges/YOUR-BADGE-ID" target="_blank" rel="noopener noreferrer">
+      <a class="badge-card" data-meta="Vendor: ServiceNow | Area: ITSM" href="https://www.credly.com/badges/YOUR-BADGE-ID" target="_blank" rel="noopener noreferrer">
         <img src="badges/Credential_Badge_-_Certified_System_Administrator.png"
           alt="ServiceNow Certified System Administrator" />
         <div class="badge-title">Certified System Administrator</div>
@@ -449,8 +520,13 @@
     </div>
   </section>
 
+  <div class="marquee-stage" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track"></div>
+  </div>
+
   <script>
     (function () {
+      // 1. Orbiting perimeter bubbles + entrance stagger fallback
       document.querySelectorAll('.badge-card').forEach((card, index) => {
         if (!card.style.getPropertyValue('--i')) {
           card.style.setProperty('--i', index);
@@ -500,6 +576,72 @@
 
         card.appendChild(orbit);
       });
+
+      // 2. Truly continuous, gapless color-shifting marquee
+      const track = document.getElementById('marquee-track');
+      if (!track) return;
+
+      const labels = [
+        'ServiceNow',
+        'AWS',
+        'Cloud',
+        'ITSM',
+        'Platform',
+        'Verified',
+        'Architecture',
+        'Micro-Cert',
+        'Log Search'
+      ];
+
+      const palettes = [
+        { bg: 'linear-gradient(135deg, #10b981, #059669)', fg: '#ffffff', border: 'rgba(167, 243, 208, 0.75)', glow: 'rgba(16, 185, 129, 0.28)' },
+        { bg: 'linear-gradient(135deg, #0ea5e9, #2563eb)', fg: '#ffffff', border: 'rgba(186, 230, 253, 0.75)', glow: 'rgba(37, 99, 235, 0.28)' },
+        { bg: 'linear-gradient(135deg, #8b5cf6, #6d28d9)', fg: '#ffffff', border: 'rgba(221, 214, 254, 0.75)', glow: 'rgba(109, 40, 217, 0.28)' },
+        { bg: 'linear-gradient(135deg, #f59e0b, #ea580c)', fg: '#ffffff', border: 'rgba(254, 215, 170, 0.8)', glow: 'rgba(234, 88, 12, 0.28)' },
+        { bg: 'linear-gradient(135deg, #ec4899, #e11d48)', fg: '#ffffff', border: 'rgba(251, 207, 232, 0.75)', glow: 'rgba(225, 29, 72, 0.28)' },
+        { bg: 'linear-gradient(135deg, #06b6d4, #0d9488)', fg: '#ffffff', border: 'rgba(153, 246, 228, 0.75)', glow: 'rgba(13, 148, 136, 0.28)' },
+        { bg: 'linear-gradient(135deg, #84cc16, #16a34a)', fg: '#052e16', border: 'rgba(217, 249, 157, 0.85)', glow: 'rgba(22, 163, 74, 0.26)' },
+        { bg: 'linear-gradient(135deg, #f97316, #db2777)', fg: '#ffffff', border: 'rgba(254, 205, 211, 0.75)', glow: 'rgba(219, 39, 119, 0.28)' }
+      ];
+
+      function buildGroup() {
+        const group = document.createElement('div');
+        group.className = 'marquee-group';
+        labels.forEach((text, i) => {
+          const palette = palettes[i % palettes.length];
+          const pill = document.createElement('span');
+          pill.className = 'ambient-pill';
+          pill.textContent = text;
+          pill.style.setProperty('--pill-bg', palette.bg);
+          pill.style.setProperty('--pill-fg', palette.fg);
+          pill.style.setProperty('--pill-border', palette.border);
+          pill.style.setProperty('--pill-glow', palette.glow);
+          pill.style.setProperty('--hue-duration', `${13 + (i % 4) * 3}s`);
+          pill.style.setProperty('--hue-delay', `${-(i * 2.4)}s`);
+          group.appendChild(pill);
+        });
+        return group;
+      }
+
+      function syncMarquee() {
+        track.innerHTML = '';
+        const baseGroup = buildGroup();
+        track.appendChild(baseGroup);
+
+        const groupWidth = baseGroup.getBoundingClientRect().width || 1;
+        const minCopies = Math.max(2, Math.ceil((window.innerWidth * 2) / groupWidth) + 1);
+
+        for (let i = 1; i < minCopies; i++) {
+          track.appendChild(buildGroup());
+        }
+
+        const speedPxPerSec = 52;
+        track.style.setProperty('--marquee-distance', `${groupWidth}px`);
+        track.style.setProperty('--marquee-duration', `${(groupWidth / speedPxPerSec).toFixed(2)}s`);
+      }
+
+      syncMarquee();
+      window.addEventListener('resize', syncMarquee, { passive: true });
     })();
   </script>
 
